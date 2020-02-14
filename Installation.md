@@ -1,5 +1,3 @@
-## Installation
-
 WP Dependency Installer v2.0.0 or greater now requires PHP 5.6 or greater and WordPress 5.1 or greater.
 
 Install the package via composer.

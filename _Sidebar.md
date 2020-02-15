@@ -1,4 +1,4 @@
 * [[Home|Home]]
 * [[Installation|Installation]]
 * [[Configuration|Configuration]]
-* [[Developer Hooks|Developer-Hooks]]
+* [[Actions & Hooks|Actions-&-Hooks]]

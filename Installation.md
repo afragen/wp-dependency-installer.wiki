@@ -1,6 +1,6 @@
 WP Dependency Installer v2.0.0 or greater now requires PHP 5.6 or greater and WordPress 5.1 or greater.
 
-Use **composer** to install this package within your WordPress plugin / theme.
+You can use **composer** to install this package within your WordPress plugin / theme.
 
 1. Within your plugin or theme root folder, run the following command:
 

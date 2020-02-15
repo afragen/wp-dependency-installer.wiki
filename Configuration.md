@@ -139,3 +139,43 @@ $config = json_decode( $config, true );
 WP_Dependency_Installer::instance( __DIR__ )->register( $config );
 WP_Dependency_Installer::instance( __DIR__ )->run();
 ```
+
+---
+
+### Pro tip:
+
+For advanced configurations, this library also provides some useful [[Actions and Hooks|Actions-and-Hooks]] that will allow you to further customize your plugin.
+
+For example, you can display your plugin friendly name aside the dismissable notifications, like the following:
+
+![Before](https://user-images.githubusercontent.com/9614886/73128749-516dfa00-3fd4-11ea-8102-7b436eb80183.png)
+
+![After](https://user-images.githubusercontent.com/9614886/73128748-516dfa00-3fd4-11ea-92ba-148136a05c1f.png)
+
+Simply by adding the following filter:
+
+```php
+/**
+ * Group Plugin Installer
+ *
+ * @author  Andy Fragen
+ * @license MIT
+ * @link    https://github.com/afragen/group-plugin-installer
+ * @package group-plugin-installer
+ */
+
+require_once __DIR__ . '/vendor/autoload.php';
+WP_Dependency_Installer::instance()->run( __DIR__ );
+
+add_filter(
+  'wp_dependency_dismiss_label',
+  function( $label, $source ) {
+    $label = basename(__DIR__) !== $source ? $label : __( 'Group Plugin Installer', 'group-plugin-installer' );
+    return $label;
+  },
+  10,
+  2
+);
+```
+
+

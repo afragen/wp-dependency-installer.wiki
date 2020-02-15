@@ -1,4 +1,4 @@
 * [[Home|Home]]
 * [[Installation|Installation]]
-* [[JSON config file format|JSON-config-file-format]]
+* [[Configuration|Configuration]]
 * [[Developer Hooks|Developer-Hooks]]

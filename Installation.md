@@ -1,18 +1,50 @@
 WP Dependency Installer v2.0.0 or greater now requires PHP 5.6 or greater and WordPress 5.1 or greater.
 
-Install the package via composer.
+Use **composer** to install this package within your WordPress plugin / theme.
 
-Run the composer command: ```composer require afragen/wp-dependency-installer```
+1. Within your plugin root folder, run the following command:
 
-Then create a new `wp-dependencies.json` file.
+```shell
+composer require afragen/wp-dependency-installer
+```
 
-```cp ./vendor/afragen/wp-dependency-installer/wp-dependencies-example.json wp-dependencies.json```
+2. Then create a sample **`wp-dependencies.json`** file 
+
+```js
+[
+  {
+    "name": "GitHub Updater",
+    "host": "github",
+    "slug": "github-updater/github-updater.php",
+    "uri": "afragen/github-updater",
+    "branch": "develop",
+    "required": true,
+    "token": null
+  },
+  {
+    "name": "Query Monitor",
+    "host": "wordpress",
+    "slug": "query-monitor/query-monitor.php",
+    "uri": "https://wordpress.org/plugins/query-monitor/",
+    "optional": true
+  },
+  {
+    "name": "Local Development",
+    "host": "WordPress",
+    "slug": "local-development/local-development.php",
+    "uri": "https://wordpress.org/plugins/local-development/",
+    "required": true
+  }
+]
+```
 
 You will then need to update `wp-dependencies.json` to suit your requirements.
 
-Add the following lines to your plugin or to your theme's `functions.php` file.
+3. Finally add the following lines to your plugin or theme's `functions.php` file:
 
 ```php
-include_once( __DIR__ . '/vendor/autoload.php' );
-WP_Dependency_Installer::instance()->run( __DIR__ );
+require_once __DIR__ . '/vendor/autoload.php';
+WP_Dependency_Installer::instance( __DIR__ )->run();
 ```
+
+That's it, happy blogging!

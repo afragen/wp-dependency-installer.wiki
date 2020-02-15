@@ -2,3 +2,4 @@
 * [[Installation|Installation]]
 * [[Configuration|Configuration]]
 * [[Actions and Hooks|Actions-and-Hooks]]
+* [[Helper Functions|Helper-Functions]]

@@ -1,8 +1,13 @@
 ## JSON config file format
 
-This file must be named `wp-dependencies.json` and it must be in the root directory of your plugin or theme.
+[Here](https://github.com/afragen/wp-dependency-installer-examples/blob/master/wp-dependencies-example.json) you can download an example **`wp-dependencies.json`** configuration file.
 
-You may use `required` or `optional` as interchangable opposites. If a plugin is required then it is not optional, and the reverse is true.
+**Rules:**
+
+- This file must be named `wp-dependencies.json` and it must be in the **root directory** of your plugin or theme.
+- You may use a shorthand uri such as `<owner>/<repo>` as the JSON **`slug`** value.
+- You may use **`required`** or **`optional`** as interchangable opposites. If a plugin is required then it is not optional, and the reverse is true.
+- You may also use a specific git hosts **`token`** for installing your plugins from a private GitHub, GitLab, Bitbucket, etc. repository.
 
 ```json
 [
@@ -49,12 +54,88 @@ You may use `required` or `optional` as interchangable opposites. If a plugin is
 ]
 ```
 
-An example file is included, `wp-dependencies-example.json`. You may use a shorthand uri such as `<owner>/<repo>` in the JSON.
+**NB** JSON files are potentially visible to anyone on the web, if you are concerned about security, try to take a look at one of the following solutions
 
-If you want to programmatically add dependencies you can send an associative array directly to
+## Associative Array config
+
+If you want to programmatically add dependencies you can send an associative array directly like the following:
 
 ```php
-WP_Dependency_Installer::instance()->register( $config )
+include_once( __DIR__ . '/vendor/autoload.php' );
+
+$config = [
+  [
+    'name'    => 'Query Monitor',
+    'host'    => 'wordpress',
+    'slug'    => 'query-monitor/query-monitor.php',
+    'uri'     => 'https://wordpress.org/plugins/query-monitor/',
+    'require' => true,
+  ],
+  [
+    'name'     => 'Debug Bar',
+    'host'     => 'wordpress',
+    'slug'     => 'debug-bar/debug-bar.php',
+    'uri'      => 'https://wordpress.org/plugins/debug-bar/',
+    'optional' => true,
+  ],
+];
+
+WP_Dependency_Installer::instance( __DIR__ )->register( $config )
+WP_Dependency_Installer::instance( __DIR__ )->run();
+
 ```
 
-where `$config` is an associative array as in identical format as `json_decode( wp-dependencies.json content )`
+where `$config` is an associative array as in identical format as:
+
+```php
+json_decode( << your wp-dependencies.json file >> )
+```
+
+## Dynamic Array / JSON config
+
+Alternatively, if you are a lazy people, you can also use this simple solution to avoid manual conversions of your JSON file into an associative array:
+
+```php
+require_once __DIR__ . '/vendor/autoload.php';
+
+$config = <<<JSON
+[
+  {
+    "name": "GitHub Updater",
+    "host": "github",
+    "slug": "github-updater/github-updater.php",
+    "uri": "afragen/github-updater",
+    "branch": "develop",
+    "required": true,
+    "token": null
+  },
+  {
+    "name": "GitHub Updater Support",
+    "host": "github",
+    "slug": "github-updater-support/github-updater-support.php",
+    "uri": "afragen/github-updater-support",
+    "branch": "master",
+    "required": false,
+    "token": null
+  },
+  {
+    "name": "WP Debugging",
+    "host": "WordPress",
+    "slug": "wp-debugging/wp-debugging.php",
+    "uri": "https://wordpress.org/plugins/wp-debugging/",
+    "required": false
+  },
+  {
+    "name": "Local Development",
+    "host": "WordPress",
+    "slug": "local-development/local-development.php",
+    "uri": "https://wordpress.org/plugins/local-development/",
+    "required": true
+  }
+]
+JSON;
+$config = json_decode( $config, true );
+
+WP_Dependency_Installer::instance( __DIR__ )->register( $config );
+WP_Dependency_Installer::instance( __DIR__ )->run();
+```

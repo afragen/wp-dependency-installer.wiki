@@ -44,7 +44,7 @@ You will then need to update `wp-dependencies.json` to suit your requirements.
 
 ```php
 require_once __DIR__ . '/vendor/autoload.php';
-WP_Dependency_Installer::instance( __DIR__ )->run();
+WP_Dependency_Installer::instance()->run( __DIR__ );
 ```
 
 That's it, happy blogging!

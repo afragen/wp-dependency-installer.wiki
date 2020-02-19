@@ -4,7 +4,7 @@
 
 - ### **`required` vs `optional` option, what happens if i define them both?**
 
-    Since these options have the opposite meaning, developers are free to use the one they like most from time to time. If both are defined, here is the golden rules:
+    Since these options have the opposite meaning, developers are free to use the one they like most from time to time. If both are defined, here it is the golden rule:
   
   - The `optional` option is always ignored when both are defined
   - The `required` option always takes precedence over the `optional` option.

@@ -9,7 +9,7 @@
 
   $wpdi   = WP_Dependency_Installer::instance();
 
-  $config = $wpdi->json_file_decode( YOUR_PRIVATE_DIR . '/wp-depencies.json' ); 
+  $config = $wpdi->json_file_decode( YOUR_PRIVATE_DIR . '/wp-dependencies.json' ); 
 
   $wpdi->register( $config, __DIR__ );
   $wpdi->run( __DIR__ );

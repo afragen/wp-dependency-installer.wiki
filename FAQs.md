@@ -2,7 +2,7 @@
 
 - ### **Securing your `wp-dependencies.json`**
 
-  Potentially anyone, depending on your server configuration, may have free read access to your `wp-dependencies.json` file. If you are worried that some attacker might find your personal secret `token` to download VCS repositories (eg. from GitHub), take a look at this code snippet:
+  Potentially anyone ( depending on your server configuration ) may have free read access to your `wp-dependencies.json` file. If you are worried that some attacker might find your personal secret `token` to download VCS repositories (eg. from GitHub), take a look at this code snippet:
 
   ```php
   // Load wp-dependencies.json from a custom private folder.

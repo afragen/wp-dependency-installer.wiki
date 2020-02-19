@@ -20,7 +20,7 @@ WP_Dependency_Installer::instance()->is_required( [
 // Get Plugin Dependencies config.
 
 WP_Dependency_Installer::instance()->get_config( "github-updater/github-updater.php" );
-WP_Dependency_Installer::instance()->get_config( );
+WP_Dependency_Installer::instance()->get_config( ); // retrieve all registered / running configs.
 
 // Custom Plugin Dependencies.
 

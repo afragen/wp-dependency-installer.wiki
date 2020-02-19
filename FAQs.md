@@ -36,6 +36,7 @@
 
   **Plugin A**
   ```js
+  [
     {
       "name": "Query Monitor",
       "host": "wordpress",
@@ -49,6 +50,7 @@
 
   **Plugin B**
   ```js
+  [
     {
       "name": "Query Monitor",
       "host": "wordpress",

@@ -47,7 +47,7 @@
       "slug": "query-monitor/query-monitor.php",
       "uri": "https://wordpress.org/plugins/query-monitor/",
       "optional": true,
-      "token": "<github token>" // <-- ie. this token value will never be used on all subsequent calls
+      "token": "<github token>" // <-- ie. this token value will never be used on all subsequent API calls
     }
   ]
   ```
@@ -61,7 +61,7 @@
       "slug": "query-monitor/query-monitor.php",
       "uri": "https://wordpress.org/plugins/query-monitor/",
       "required": true,
-      "token": null  // <-- ie. instead, this token value will be used on all subsequent calls
+      "token": null  // <-- ie. instead, this token value will be used on all subsequent API calls
     }
   ]
   ```

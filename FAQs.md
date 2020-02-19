@@ -29,3 +29,33 @@
     }
   ]
   ```
+
+- **Q2: what happens if two plugins define or share the same plugin dependency?**
+
+  In this case the last registered dependency always takes precedence over the previous ones:
+
+  **Plugin A**
+  ```js
+    {
+      "name": "Query Monitor",
+      "host": "wordpress",
+      "slug": "query-monitor/query-monitor.php",
+      "uri": "https://wordpress.org/plugins/query-monitor/",
+      "optional": true,
+      "token": "<github token>" // <-- ie. this token value will never be used on all subsequent calls
+    }
+  ]
+  ```
+
+  **Plugin B**
+  ```js
+    {
+      "name": "Query Monitor",
+      "host": "wordpress",
+      "slug": "query-monitor/query-monitor.php",
+      "uri": "https://wordpress.org/plugins/query-monitor/",
+      "required": true,
+      "token": null  // <-- ie. instead, this token value will be used on all subsequent calls
+    }
+  ]
+  ```

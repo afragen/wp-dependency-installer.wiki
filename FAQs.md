@@ -82,7 +82,7 @@
       "slug": "query-monitor/query-monitor.php",
       "uri": "https://wordpress.org/plugins/query-monitor/",
       "optional": true,
-      "token": "<github token 1>"  // <-- ie. instead, this token value will never be used on all subsequent API calls
+      "token": "<github token 2>"  // <-- ie. instead, this token value will never be used on all subsequent API calls
     }
   ]
   ```

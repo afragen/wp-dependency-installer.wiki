@@ -1,5 +1,22 @@
 ## Frequently Asked Questions
 
+- ### **Securing your `wp-dependencies.json`**
+
+  Potentially anyone, depending on your server configuration, may have free read access to your `wp-dependencies.json` file. If you are worried that some attacker might find your secret `token` to download your VCS repositories (eg. GitHub), take a look at this code snippet:
+
+  ```php
+  // Load wp-dependencies.json from a custom private folder.
+
+  $wpdi   = WP_Dependency_Installer::instance();
+
+  $config = $wpdi->json_file_decode( YOUR_PRIVATE_DIR . '/wp-depencies.json' ); 
+
+  $wpdi->register( $config, __DIR__ );
+  $wpdi->run( __DIR__ );
+
+  ```
+
+  see also: [Associative Array Config](https://github.com/afragen/wp-dependency-installer/wiki/Configuration#associative-array-config) for some other alternative solutions.
 
 
 - ### **`required` vs `optional` option, what happens if i define them both?**

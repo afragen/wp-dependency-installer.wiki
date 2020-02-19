@@ -4,7 +4,7 @@
 
 - ### **`required` vs `optional` option, what happens if i define them both?**
 
-    Since these options have the opposite meaning, developers are free to use the one they like most from time to time. If both are defined, here it is the golden rule:
+    Since these options have an opposite meaning, developers are free to use the one they like most from time to time. If both are defined, here it is the golden rule:
   
   - The `optional` option is always ignored when both are defined
   - The `required` option always takes precedence over the `optional` option.
@@ -39,7 +39,11 @@
 
 - ### **What happens if two plugins define or share the same plugin dependency?**
 
-  In this case the last registered dependency always takes precedence over the previous ones:
+  In this case the rules to follow are the following:
+
+  - if the plugin is not mandatory --> the first registered configuration is used
+  - if the plugin is required --> the last registered configuration is used
+  - in mixed cases (mandatory + optional) --> the last mandatory configuration is used
 
   **Plugin A**
   ```js
@@ -50,7 +54,7 @@
       "slug": "query-monitor/query-monitor.php",
       "uri": "https://wordpress.org/plugins/query-monitor/",
       "optional": true,
-      "token": "<github token>" // <-- ie. this token value will never be used on all subsequent API calls
+      "token": "<github token 1>" // <-- ie. this token value will never be used on all subsequent API calls
     }
   ]
   ```
@@ -65,6 +69,20 @@
       "uri": "https://wordpress.org/plugins/query-monitor/",
       "required": true,
       "token": null  // <-- ie. instead, this token value will be used on all subsequent API calls
+    }
+  ]
+  ```
+
+  **Plugin C**
+  ```js
+  [
+    {
+      "name": "Query Monitor",
+      "host": "wordpress",
+      "slug": "query-monitor/query-monitor.php",
+      "uri": "https://wordpress.org/plugins/query-monitor/",
+      "optional": true,
+      "token": "<github token 1>"  // <-- ie. instead, this token value will never be used on all subsequent API calls
     }
   ]
   ```

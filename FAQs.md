@@ -1,6 +1,8 @@
 ## Frequently Asked Questions
 
-- **Q1: `required` vs `optional` option, what happens if i define them both?**
+
+
+- ### **`required` vs `optional` option, what happens if i define them both?**
 
   The `required` option always takes precedence over the `optional` option.
 
@@ -30,7 +32,9 @@
   ]
   ```
 
-- **Q2: what happens if two plugins define or share the same plugin dependency?**
+---
+
+- ### **What happens if two plugins define or share the same plugin dependency?**
 
   In this case the last registered dependency always takes precedence over the previous ones:
 

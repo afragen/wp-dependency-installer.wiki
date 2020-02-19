@@ -12,7 +12,7 @@ WP_Dependency_Installer::instance()->is_required( [
   "slug"     => "github-updater/github-updater.php",
   "uri"      => "afragen/github-updater",
   "branch"   => "develop",
-  "required" => true, // to be required,
+  "required" => true, // To be required,
   "optional" => true, // or not to be required, what is the answer? 😨 
   "token"    => null
 ] );

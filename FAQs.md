@@ -9,6 +9,7 @@
   - The `optional` option is always ignored when both are defined
   - The `required` option always takes precedence over the `optional` option.
 
+  <br />
 
   ```js
   [

@@ -4,9 +4,11 @@
 
 - ### **`required` vs `optional` option, what happens if i define them both?**
 
-  The `required` option always takes precedence over the `optional` option.
+    Since these options have the opposite meaning, developers are free to use the one they like most from time to time. If both are defined, here is the golden rules:
+  
+  - The `optional` option is always ignored when both are defined
+  - The `required` option always takes precedence over the `optional` option.
 
-  The `optional` option is always ignored when both are defined
 
   ```js
   [

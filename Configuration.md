@@ -80,8 +80,8 @@ $config = [
   ],
 ];
 
-WP_Dependency_Installer::instance()->register( $config, __DIR__ )
-WP_Dependency_Installer::instance()->run( __DIR__ );
+WP_Dependency_Installer::instance( __DIR__ )->register( $config )
+WP_Dependency_Installer::instance( __DIR__ )->run();
 
 ```
 
@@ -136,8 +136,8 @@ $config = <<<JSON
 JSON;
 $config = json_decode( $config, true );
 
-WP_Dependency_Installer::instance()->register( $config, __DIR__ );
-WP_Dependency_Installer::instance()->run( __DIR__ );
+WP_Dependency_Installer::instance( __DIR__ )->register( $config );
+WP_Dependency_Installer::instance( __DIR__ )->run();
 ```
 
 ---
@@ -165,7 +165,7 @@ Simply by adding the following filter:
  */
 
 require_once __DIR__ . '/vendor/autoload.php';
-WP_Dependency_Installer::instance()->run( __DIR__ );
+WP_Dependency_Installer::instance( __DIR__ )->run();
 
 add_filter(
   'wp_dependency_dismiss_label',

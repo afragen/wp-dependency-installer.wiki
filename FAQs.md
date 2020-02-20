@@ -7,12 +7,12 @@
   ```php
   // Load wp-dependencies.json from a custom private folder.
 
-  $wpdi   = WP_Dependency_Installer::instance();
+  $wpdi   = WP_Dependency_Installer::instance( __DIR__ );
 
   $config = $wpdi->json_file_decode( YOUR_PRIVATE_DIR . '/wp-dependencies.json' ); 
 
-  $wpdi->register( $config, __DIR__ );
-  $wpdi->run( __DIR__ );
+  $wpdi->register( $config );
+  $wpdi->run();
 
   ```
 

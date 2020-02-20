@@ -56,6 +56,8 @@
 
 - ### **What happens if two plugins define or share the same plugin dependency?**
 
+Example needs to be fixed for non-dot-org plugin. Dot-org plugins don't not have tokens.
+
   In this case the rules to follow are the following:
 
   - if the plugin is not mandatory --> the first registered configuration is used

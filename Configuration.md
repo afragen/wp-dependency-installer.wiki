@@ -8,6 +8,7 @@
 - You may use a shorthand uri such as `<owner>/<repo>` as the JSON **`slug`** value.
 - You may use **`required`** or **`optional`** as interchangable opposites. If a plugin is required then it is not optional, and the reverse is true.
 - You may also use a specific git hosts **`token`** for installing your plugins from a private GitHub, GitLab, Bitbucket, etc. repository.
+-  Bitbucket can only use the combination of `username:password` as an authentication **`token`**. Additionally the colon `:` must be a separator. You can create additional passwords that only have `read` privileges for this purpose. Create a read-only app password for this. The `username` is not an email address.
 
 ```json
 [
@@ -33,7 +34,8 @@
     "slug": "test-plugin-notags/test-plugin-notags.php",
     "uri": "https://bitbucket.org/afragen/test-plugin-notags",
     "branch": "master",
-    "optional": true
+    "required": false,
+    "token": "my-bitbucket-username:my-readonly-app-password"
   },
   {
     "name": "Test Gitlab Plugin2",

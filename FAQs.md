@@ -11,8 +11,7 @@
 
   $config = $wpdi->json_file_decode( YOUR_PRIVATE_DIR . '/wp-dependencies.json' ); 
 
-  $wpdi->register( $config );
-  $wpdi->run();
+  $wpdi->register( $config )->run();
 
   ```
 

@@ -13,16 +13,16 @@ add_filter(
 
 To help the end user before installation, you can also display your plugin name within dismissable notifications through the `wp_dependency_dismiss_label` filter:
 
- ```php
- add_filter(
-   'wp_dependency_dismiss_label', function( $label, $source ) {
-     $label = basename( __DIR__ ) !== $source ? $label : __( 'My Plugin Name', 'my-plugin-domain' );
-     return $label;
-   },
-   10,
-   2
- );
- ```
+```php
+add_filter(
+  'wp_dependency_dismiss_label', function( $label, $source ) {
+    $label = basename( __DIR__ ) !== $source ? $label : __( 'My Plugin Name', 'my-plugin-domain' );
+    return $label;
+  },
+  10,
+  2
+);
+```
 
 ## Download links
 

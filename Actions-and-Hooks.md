@@ -36,7 +36,7 @@ add_filter(
         $notices, [
         'status'  => 'info',
         /* translators: %s: Plugin name */
-        'message' => sprintf( esc_html__( 'The %s plugin is a mandatory plugin.' ), $dependency['name'] ),
+        'message' => sprintf( esc_html__( 'The %s plugin is a mandatory plugin.' ), $wpdi->get_config( $slug, 'name' ) ),
         'source'  => $source,
       ]);
     }

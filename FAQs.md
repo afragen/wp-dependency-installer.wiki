@@ -104,4 +104,4 @@
   ]
   ```
 
-  **NB** Example needs to be fixed for non-dot-org plugin, **wp.org plugins don't not have tokens.**
+  **NB** Example needs to be fixed for non-dot-org plugin, **wp.org plugins don't have tokens.**

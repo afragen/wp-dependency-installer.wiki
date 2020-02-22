@@ -24,9 +24,60 @@ add_filter(
 );
 ```
 
+You can also display additional admin notices through using this filter:
+
 ```php
-// Filter additional admin notices.
-add_filter( 'wp_dependency_notices', 'wpdi_notices', 10, 2 ); 
+add_filter(
+  'wp_dependency_notices',
+  function wpdi_notices( $notices, $slug ) {
+    $wpdi = WP_Dependency_Installer::instance( __DIR__ );
+    if ( $wpdi->is_active( $slug ) && $wpdi->is_required( $slug ) ) {
+      array_unshift(
+        $notices, [
+        'status'  => 'info',
+        /* translators: %s: Plugin name */
+        'message' => sprintf( esc_html__( 'The %s plugin is a mandatory plugin.' ), $dependency['name'] ),
+        'source'  => $source,
+      ]);
+    }
+    return $notices;
+  },
+  10,
+  2
+);
+
+/**
+ * Get plugin notices.
+ *
+ * @param string $slug Plugin slug.
+ *
+ * @return array Admin notices.
+ */
+function wpdi_notices( $notices, $slug ) {
+	$wpdi = WP_Dependency_Installer::instance();
+
+	if ( ! $wpdi->is_active( $slug ) ) {
+		return $notices;
+	}
+
+	$dependency = $wpdi->get_config( $slug );
+
+	foreach ( $dependency['sources'] as $source ) {
+		// Check if we were trying to deactivate a manadatory plugin.
+		if ( isset( $_REQUEST['wpdi_required'] ) && $slug === $_REQUEST['wpdi_required'] ) {
+			array_unshift(
+				$notices, [
+					'status'  => 'error',
+					/* translators: %s: Plugin name */
+					'message' => sprintf( esc_html__( 'The %s plugin is a mandatory plugin.' ), $dependency['name'] ),
+					'source'  => $source,
+				]
+			);
+		}
+	}
+
+	return $notices;
+}
 ```
 
 

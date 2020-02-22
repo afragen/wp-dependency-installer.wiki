@@ -24,6 +24,31 @@ add_filter(
 );
 ```
 
+```php
+// Filter additional admin notices.
+add_filter( 'wp_dependency_notices', 'wpdi_notices', 10, 2 ); 
+```
+
+
+## Required Plugins
+
+To assist users while using this library, WPDI make some visual changes to the default WordPress interface.
+
+![required-plugin](https://user-images.githubusercontent.com/9614886/75096154-088e6e80-559d-11ea-8a43-1ca04ae1b72e.png)
+
+You can selectively disable them through using theese filters:
+
+```php
+// Disable "Required Plugin" label ( plugin_actions_links )
+add_filter( 'wp_dependency_required_label', '__return_false' );
+
+// Disable "Required by" row ( plugin_row_meta ).
+add_filter( 'wp_dependency_required_row_meta', '__return_false' );
+
+// Restore "Deactivate" and "delete" links ( plugin_actions_links ).
+add_filter( 'wp_dependency_unset_action_links', '__return_false' );
+```
+
 ## Download links
 
 The download link can be filtered using the filter hook `wp_dependency_download_link`. The `$download_link` and the `$dependency` are passed as parameters.

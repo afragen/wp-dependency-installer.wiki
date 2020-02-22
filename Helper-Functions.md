@@ -24,6 +24,8 @@ $wpdi->is_required( [
 $wpdi->get_config( );                                             // retrieve all registered / running configs.
 $wpdi->get_config( "github-updater/github-updater.php" );         // retrieve registered plugin configuration array.
 $wpdi->get_config( "github-updater/github-updater.php", 'name' ); // retrieve specific plugin configs.
+$wpdi->get_config( "github-updater/github-updater.php", 'host' );
+$wpdi->get_config( "github-updater/github-updater.php", 'token' );
 
 
 // Custom Plugin Dependencies.

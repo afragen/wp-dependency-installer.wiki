@@ -66,7 +66,7 @@ add_filter( 'wp_dependency_required_label', '__return_false' );
 // Disable "Required by" row ( plugin_row_meta ).
 add_filter( 'wp_dependency_required_row_meta', '__return_false' );
 
-// Restore "Deactivate" and "delete" links ( plugin_actions_links ).
+// Restore "deactivate" and "delete" links ( plugin_actions_links ).
 add_filter( 'wp_dependency_unset_action_links', '__return_false' );
 ```
 

@@ -82,8 +82,7 @@ $config = [
   ],
 ];
 
-WP_Dependency_Installer::instance( __DIR__ )->register( $config )
-WP_Dependency_Installer::instance( __DIR__ )->run();
+WP_Dependency_Installer::instance( __DIR__ )->register( $config )->run();
 
 ```
 
@@ -138,8 +137,7 @@ $config = <<<JSON
 JSON;
 $config = json_decode( $config, true );
 
-WP_Dependency_Installer::instance( __DIR__ )->register( $config );
-WP_Dependency_Installer::instance( __DIR__ )->run();
+WP_Dependency_Installer::instance( __DIR__ )->register( $config )->run();
 ```
 
 ---

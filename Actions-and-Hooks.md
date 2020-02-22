@@ -30,14 +30,15 @@ You can also display additional admin notices through using this filter:
 add_filter(
   'wp_dependency_notices',
   function wpdi_notices( $notices, $slug ) {
-    $wpdi = WP_Dependency_Installer::instance( __DIR__ );
+    $wpdi       = WP_Dependency_Installer::instance( __DIR__ );
+    $dependency = $wpdi->get_config( $slug );
     if ( $wpdi->is_active( $slug ) && $wpdi->is_required( $slug ) ) {
       array_unshift(
         $notices, [
         'status'  => 'info',
         /* translators: %s: Plugin name */
-        'message' => sprintf( esc_html__( 'The %s plugin is a mandatory plugin.' ), $wpdi->get_config( $slug, 'name' ) ),
-        'source'  => $source,
+        'message' => sprintf( esc_html__( 'The %s plugin is a mandatory plugin.' ), $dependency['name'] ),
+        'source'  => $dependency['source'],
       ]);
     }
     return $notices;

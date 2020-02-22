@@ -4,7 +4,8 @@ The default timeout for dismissal of a notification is 7 days. There is a filter
 
 ```php
 add_filter(
-  'wp_dependency_timeout', function( $timeout, $source ) {
+  'wp_dependency_timeout',
+  function( $timeout, $source ) {
     $timeout = basename( __DIR__ ) !== $source ? $timeout : 14;
     return $timeout;
   }, 10, 2
@@ -15,7 +16,8 @@ To help the end user before installation, you can also display your plugin name 
 
 ```php
 add_filter(
-  'wp_dependency_dismiss_label', function( $label, $source ) {
+  'wp_dependency_dismiss_label',
+   function( $label, $source ) {
     $label = basename( __DIR__ ) !== $source ? $label : __( 'My Plugin Name', 'my-plugin-domain' );
     return $label;
   },

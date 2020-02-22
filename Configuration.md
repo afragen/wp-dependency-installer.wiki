@@ -71,7 +71,7 @@ $config = [
     'host'    => 'wordpress',
     'slug'    => 'query-monitor/query-monitor.php',
     'uri'     => 'https://wordpress.org/plugins/query-monitor/',
-    'require' => true,
+    'required' => true,
   ],
   [
     'name'     => 'Debug Bar',

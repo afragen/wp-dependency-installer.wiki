@@ -73,3 +73,19 @@ add_filter( 'wp_dependency_unset_action_links', '__return_false' );
 ## Download links
 
 The download link can be filtered using the filter hook `wp_dependency_download_link`. The `$download_link` and the `$dependency` are passed as parameters.
+
+## Dependency Config
+
+This is just a general purpose configuration filter (use it with caution!) and it's defined as late as possible within the `apply_config()` function. 
+
+```php
+add_filter(
+  "wp_dependency_config",
+  function( $config ) {
+    if ( "github" === $config['host'] ) {
+      $config['token'] = "blah blah blah"; // <-- i.e. force to use specific Github Token ( prevent null values )
+    }
+    return $config;
+  }
+);
+```

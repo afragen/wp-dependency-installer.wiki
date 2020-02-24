@@ -47,7 +47,7 @@ require_once __DIR__ . '/vendor/autoload.php';
 WP_Dependency_Installer::instance( __DIR__ )->run();
 
 // Needed in theme's functions.php file.
-add_action( 'pand_theme_loader', '__return_true' );
+add_filter( 'pand_theme_loader', '__return_true' );
 ```
 
 That's it, happy blogging!

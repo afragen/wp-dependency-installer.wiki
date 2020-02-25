@@ -1,14 +1,14 @@
 The following is a small list of useful functions that other third-party developers can use to follow their best installation strategy:
 
-```php
-/**
- * Get current Dependency Installer instance.
- */
-$wpdi = WP_Dependency_Installer::instance( __DIR__ );
+#### Dependency Installer.
 
-/**
- * Get Plugin Dependencies status.
- */
+```php
+$wpdi = WP_Dependency_Installer::instance( __DIR__ );
+```
+
+#### Dependencies status.
+
+```php
 $wpdi->is_installed( "github-updater/github-updater.php" );
 $wpdi->is_active( "github-updater/github-updater.php" );
 $wpdi->is_required( "github-updater/github-updater.php" );
@@ -22,19 +22,21 @@ $wpdi->is_required( [
   "optional" => true, // or not to be required, what is the answer? 😨 
   "token"    => null
 ] );
+```
 
-/**
- * Get Plugin Dependencies config.
- */
+#### Dependencies config.
+
+```php
 $wpdi->get_config( );                                             // retrieve all registered / running configs.
 $wpdi->get_config( "github-updater/github-updater.php" );         // retrieve registered plugin configuration array.
 $wpdi->get_config( "github-updater/github-updater.php", 'name' ); // retrieve specific plugin configs.
 $wpdi->get_config( "github-updater/github-updater.php", 'host' );
 $wpdi->get_config( "github-updater/github-updater.php", 'token' );
+```
 
-/**
- * Custom Plugin Dependencies.
- */
+#### Custom dependencies.
+
+```php
 $wpdi->install( "github-updater/github-updater.php" );
 $wpdi->active( "github-updater/github-updater.php" );
 ```

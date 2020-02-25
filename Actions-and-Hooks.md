@@ -57,7 +57,7 @@ To assist users while using this library, WPDI make some visual changes to the d
 
 ![required-plugin](https://user-images.githubusercontent.com/9614886/75096154-088e6e80-559d-11ea-8a43-1ca04ae1b72e.png)
 
-You can selectively disable them through using theese filters:
+You can selectively disable them through using these filters:
 
 ```php
 // Disable "Required Plugin" label ( plugin_actions_links )

@@ -38,6 +38,11 @@ composer require afragen/wp-dependency-installer
 ]
 ```
 
+```php
+include_once( __DIR__ . '/vendor/autoload.php' );
+WP_Dependency_Installer::instance( __DIR__ )->run();
+```
+
 You will then need to update `wp-dependencies.json` to suit your requirements.
 
 

@@ -40,14 +40,5 @@ composer require afragen/wp-dependency-installer
 
 You will then need to update `wp-dependencies.json` to suit your requirements.
 
-3. Finally add the following lines to your plugin or theme's `functions.php` file:
-
-```php
-require_once __DIR__ . '/vendor/autoload.php';
-WP_Dependency_Installer::instance( __DIR__ )->run();
-
-// Needed in theme's functions.php file.
-add_filter( 'pand_theme_loader', '__return_true' );
-```
 
 That's it, happy blogging!

@@ -102,21 +102,12 @@ require_once __DIR__ . '/vendor/autoload.php';
 $config = <<<JSON
 [
   {
-    "name": "GitHub Updater",
+    "name": "Git Updater",
     "host": "github",
-    "slug": "github-updater/github-updater.php",
-    "uri": "afragen/github-updater",
+    "slug": "git-updater/git-updater.php",
+    "uri": "afragen/git-updater",
     "branch": "develop",
     "required": true,
-    "token": null
-  },
-  {
-    "name": "GitHub Updater Support",
-    "host": "github",
-    "slug": "github-updater-support/github-updater-support.php",
-    "uri": "afragen/github-updater-support",
-    "branch": "master",
-    "required": false,
     "token": null
   },
   {
